@@ -1,0 +1,850 @@
+/* ========================================================================= */
+/* I. RESET VÀ CƠ SỞ (BASE)                                                  */
+/* ========================================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Transition chung cho các tương tác nhỏ */
+    transition: background-color 0.3s ease, color 0.3s ease; 
+    text-decoration: none;
+} 
+
+:root {
+    --primary-color: #333;
+    --secondary-color: #555;
+    --background-color: #f7f7f7;
+    --accent-color: #007bff; 
+    --white-space: 4rem; 
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--primary-color);
+    background-color: #ffffff;
+    padding-top: 60px; /* Dành chỗ cho header cố định */
+}
+
+/* ========================================================================= */
+/* II. TYPOGRAPHY & LAYOUT                                                   */
+/* ========================================================================= */
+a {
+    color: var(--primary-color);
+}
+
+h1, h2, h3,h4,a {
+    font-weight: 700;
+    margin-bottom: 0.5em;
+    letter-spacing: -0.05em;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2rem; }
+p { font-weight: 300; margin-bottom: 1em; }
+
+/* LAYOUT CONTAINER */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--white-space) 2rem;
+    min-height: 80vh;
+}
+
+.page-title {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.intro-text {
+    font-size: 1.25rem;
+    color: var(--secondary-color);
+    max-width: 800px;
+    margin-bottom: var(--white-space);
+}
+
+.section-heading {
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 4rem 0;
+}
+
+/* ========================================================================= */
+/* III. HEADER & NAVIGATION                                                  */
+/* ========================================================================= */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #ffffff;
+    border-bottom: 1px solid #eee;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav li a {
+    text-decoration: none;
+    color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+    font-weight: 400;
+}
+
+.main-nav li a:hover,
+.main-nav li a.active {
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.nav-toggle { 
+    display: none; 
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--primary-color);
+    z-index: 1001;
+} 
+
+/* ========================================================================= */
+/* IV. HOME PAGE (HERO & CTA) - CẬP NHẬT ANIMATION                           */
+/* ========================================================================= */
+
+.hero-section {
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    gap: 0; 
+    position: relative; 
+    overflow: hidden; 
+    height: 60vh;
+}
+
+/* Hero Text: Trồi lên từ dưới (Fade Up) */
+.hero-text {
+    flex: 0 0 40%; 
+    max-width: 40%;
+    padding-right: 2rem; 
+    z-index: 2; 
+    position: relative; 
+    text-align: left; 
+    opacity: 0; 
+    animation: fadeInSlideUp 0.6s ease-out 0.1s forwards; 
+}
+
+.hero-text h1 {
+    font-size: 4rem; 
+    line-height: 1.1;
+    margin-bottom: 0.2em;
+}
+
+.tagline {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    font-weight: 300;
+}
+
+/* Hero Image: Xuất hiện từ trên xuống (Fade Down) */
+.hero-image {
+    flex: 0 0 60%;
+    max-width: 60%;
+    height: 100%; 
+    position: relative;
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+    border-radius: 20px;
+    overflow: hidden;
+    opacity: 0; 
+    animation: fadeInSlideLeft 0.3s ease-out 0.2s forwards; 
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: 100%; 
+    object-fit: cover; 
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 1;
+    transition: all 0.5s ease;
+}
+
+
+/* BUTTONS (CTA) */
+.cta-group {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-weight: 400;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.large-btn {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+}
+
+/* ========================================================================= */
+/* V. ABOUT PAGE                                                             */
+/* ========================================================================= */
+
+.about-page {
+    padding-top: var(--white-space);
+}
+
+/* 1. INFO GRID - Thêm transition cho hover */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+/* Thẻ chứa thông tin để thêm hiệu ứng nhẹ */
+.info-item {
+    padding: 1rem;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.info-item h3 {
+    font-size: 1rem;
+    color: var(--accent-color);
+    margin-bottom: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.info-item p {
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+.info-item a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s, border-bottom 0.3s; 
+    border-bottom: 1px dashed var(--primary-color);
+}
+.info-item a:hover {
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--accent-color);
+}
+
+/* 2. TIMELINE - Lịch sử Kinh nghiệm/Học vấn */
+.timeline {
+    position: relative;
+    padding-left: 20px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background-color: #ddd;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 30px;
+    transition: opacity 0.5s ease;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0.3rem;
+    width: 14px;
+    height: 14px;
+    background-color: #fff;
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    z-index: 1;
+    transition: background-color 0.3s;
+}
+
+.timeline-item:hover::before {
+    background-color: var(--accent-color);
+}
+
+.timeline-date {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.timeline-content h3 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.timeline-content h4 {
+    margin-top: 0.2rem;
+    font-weight: 400;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.timeline-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.timeline-content ul li {
+    position: relative;
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    font-weight: 300;
+}
+
+.timeline-content ul li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+/* 3. GOALS SECTION */
+.goals-section {
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.goals-section p {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto 2rem auto;
+}
+
+/* ========================================================================= */
+/* VI. SKILLS PAGE                                                           */
+/* ========================================================================= */
+
+.skills-page {
+    padding-top: var(--white-space);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
+
+.skill-category {
+    margin-bottom: 3rem;
+}
+
+.skill-name {
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+}
+
+/* PROGRESS BAR STYLES */
+.progress-bar-container {
+    background-color: #eee;
+    height: 8px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--accent-color);
+    transition: width 0.8s ease-out; 
+    position: relative;
+}
+
+.progress-bar::after {
+    content: attr(data-level);
+    position: absolute;
+    right: 0;
+    top: -20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* ========================================================================= */
+/* VII. PORTFOLIO PAGE                                                       */
+/* ========================================================================= */
+
+.portfolio-page {
+    padding-top: var(--white-space);
+}
+
+.filter-buttons {
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.filter-btn {
+    background-color: transparent;
+    border: 1px solid #ddd;
+    color: var(--primary-color);
+    padding: 0.5rem 1.2rem;
+    margin: 0 0.5rem;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* PORTFOLIO GRID */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.portfolio-card {
+    display: block;
+    text-decoration: none;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.portfolio-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-info {
+    padding: 1.5rem;
+    background-color: #ffffff;
+}
+
+.card-info h3 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    background-color: #f0f0f0;
+    color: var(--secondary-color);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    margin-right: 0.5rem;
+    font-weight: 400;
+}
+
+/* ========================================================================= */
+/* VIII. CONTACT PAGE                                                        */
+/* ========================================================================= */
+
+.contact-page {
+    padding-top: var(--white-space);
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+}
+
+/* FORM STYLES */
+.contact-form h3 {
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* INFO & SOCIAL MEDIA */
+.contact-info-section h3 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.info-details p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.info-details .icon {
+    color: var(--accent-color);
+    margin-right: 0.5rem;
+}
+
+/* SOCIAL LINKS */
+.social-links {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.social-links a {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+    transform: scale(1.1);
+}
+
+/* ========================================================================= */
+/* IX. FOOTER                                                                */
+/* ========================================================================= */
+
+.footer {
+    text-align: center;
+    padding: 1.26rem 0;
+    color: var(--secondary-color);
+    border-top: 2px solid #eee;
+    font-size: 0.9rem;
+    box-shadow: #555 0px 10px 30px -1px;
+}
+
+/* ========================================================================= */
+/* X. CUSTOM & HOVER STYLES                                                  */
+/* ========================================================================= */
+
+label::after {
+    content: " *"; /* Thêm ký tự sao vào sau nội dung label */
+    color: #ff0000; /* Đặt màu đỏ */
+    font-weight: 700; /* Đảm bảo dấu sao nổi bật */
+}
+
+/* SOCIAL ICON HOVER COLORS */
+.social-links a[aria-label="LinkedIn"]:hover { color: #0077B5; }
+.social-links a[aria-label="Facebook"]:hover { color: #1877F2; }
+.social-links a[aria-label="GitHub"]:hover { color: #333333; }
+.social-links a[aria-label="Instagram"]:hover { color: #E4405F; }
+.social-links a[aria-label="Threads"]:hover { color: #1DA1F2; }
+
+/* ========================================================================= */
+/* XI. ANIMATION (AOS-LIKE CLASSES) - ĐÃ THÊM FADE DOWN, LEFT, RIGHT          */
+/* ========================================================================= */
+
+/* 1. KEYFRAMES: Hiệu ứng Fade-Up (Trồi lên từ dưới) */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. KEYFRAMES: Hiệu ứng Fade-Down (Xuất hiện từ trên xuống) */
+@keyframes fadeInSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px); /* Bắt đầu từ phía trên */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. KEYFRAMES MỚI: Hiệu ứng Fade-Left (Trượt từ phải sang) */
+@keyframes fadeInSlideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(20px); /* Bắt đầu từ bên phải */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 4. KEYFRAMES MỚI: Hiệu ứng Fade-Right (Trượt từ trái sang) */
+@keyframes fadeInSlideRight {
+    from {
+        opacity: 0;
+        transform: translateX(-20px); /* Bắt đầu từ bên trái */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* 5. CLASSES: Các lớp được dùng cho Animation on Scroll (thêm bằng JS) */
+.animate-fade-up,
+.animate-fade-down,
+.animate-fade-left, /* MỚI */
+.animate-fade-right { /* MỚI */
+    opacity: 0;
+}
+
+/* Class kích hoạt animation khi cuộn */
+.animate-on-scroll.animate-fade-up {
+    animation: fadeInSlideUp 0.6s ease-out forwards;
+}
+
+.animate-on-scroll.animate-fade-down {
+    animation: fadeInSlideDown 0.6s ease-out forwards;
+}
+
+.animate-on-scroll.animate-fade-left { /* MỚI */
+    animation: fadeInSlideLeft 0.6s ease-out forwards;
+}
+
+.animate-on-scroll.animate-fade-right { /* MỚI */
+    animation: fadeInSlideRight 0.6s ease-out forwards;
+}
+
+
+/* 6. ĐIỀU CHỈNH ĐỘ TRỄ (Giữ nguyên) */
+.delay-200 { animation-delay: 0.2s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-600 { animation-delay: 0.6s; }
+/* ========================================================================= */
+/* XII. MEDIA QUERIES (MOBILE)                                               */
+/* ========================================================================= */
+
+@media (max-width: 992px) {
+    /* Contact Page Mobile (trên 768px) */
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Điều chỉnh chung */
+    .main-content {
+        padding: 2rem 1rem;
+    }
+    .page-title {
+        font-size: 2.5rem;
+    }
+    .intro-text {
+        font-size: 1rem;
+    }
+
+    /* HEADER & NAVIGATION MOBILE */
+    .header {
+        padding: 1rem;
+    }
+    
+    /* FIX 1: Nút Toggle phải hiện và có z-index cao */
+    .nav-toggle {
+        display: block; 
+        z-index: 1001; 
+        position: relative; 
+    }
+
+    /* FIX 2: Thẻ NAV - Điều khiển ẩn/hiện chính */
+    .main-nav {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background-color: #ffffff;
+        border: 1px solid #eee;
+        width: 100%;
+        z-index: 999;
+        display: none; 
+    }
+    
+    /* FIX QUAN TRỌNG NHẤT: HIỆN NAV KHI CÓ CLASS 'is-open' */
+    .main-nav.is-open {
+        display: block;
+    }
+
+    /* FIX 3: Điều chỉnh UL và LI bên trong NAV */
+    .main-nav ul {
+        list-style: none;
+        flex-direction: column;
+        text-align: center;
+        padding: 0; 
+        width: 100%;
+    }
+
+    .main-nav li a {
+        display: block;
+        padding: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* HOME PAGE MOBILE (Vô hiệu hóa animation cuộn trên mobile) */
+    .hero-section {
+        flex-direction: column;
+        height: auto;
+        padding: 2rem 0;
+    }
+    .hero-text, .hero-image {
+        flex: 0 0 100%;
+        max-width: 100%;
+        animation: none; /* Vô hiệu hóa animation */
+        opacity: 1; /* Hiện ra ngay lập tức */
+    }
+    .hero-text {
+        order: 1;
+        padding: 0 1rem;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .hero-image {
+        order: 2;
+        height: 300px;
+        justify-content: center;
+    }
+    .hero-image::before {
+        display: none; 
+    }
+    .cta-group {
+        justify-content: center;
+    }
+
+    /* ABOUT PAGE MOBILE (Giữ nguyên) */
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    .timeline-item {
+        margin-bottom: 2rem;
+    }
+
+    /* SKILLS PAGE MOBILE (Giữ nguyên) */
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* PORTFOLIO PAGE MOBILE (Giữ nguyên) */
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+    .filter-buttons {
+        text-align: left;
+    }
+    .filter-btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Điều chỉnh font chữ nhỏ hơn cho màn hình rất nhỏ (dưới 480px) */
+    @media (max-width: 480px) {
+        .hero-text h1 {
+            font-size: 2.5rem;
+        }
+        .tagline {
+            font-size: 1rem;
+        }
+        .btn {
+            padding: 0.6rem 1.2rem;
+        }
+    }
+}

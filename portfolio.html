@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lâm Phúc | Portfolio Dự án</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+</head>
+<body>
+
+    <header class="header" data-aos="fade-down">
+        <div class="logo"><h4><a href="index.html">Phúc.</a></h4></div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Trang Chủ</a></li>
+                <li><a href="about.html">Về tôi</a></li>
+                <li><a href="skills.html">Kỹ Năng</a></li>
+                <li><a href="portfolio.html" class="active">Profile</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+    </header>
+
+    <main class="main-content portfolio-page">
+        <h1 class="page-title" data-aos="fade-up">Dự án đã thực hiện</h1>
+        <p class="intro-text" data-aos="fade-up" data-aos-delay="200">
+            Xem các dự án nổi bật về SEO, Content Marketing và Thiết kế. Nhấp vào để xem chi tiết.
+        </p>
+        
+        <div class="filter-buttons" data-aos="fade-down" data-aos-delay="400">
+            <button class="filter-btn active" data-filter="all">Tất cả</button>
+            <button class="filter-btn" data-filter="seo">Bài SEO</button>
+            <button class="filter-btn" data-filter="design">Thiết kế</button>
+            <button class="filter-btn" data-filter="marketing">Marketing</button>
+        </div>
+
+        <section class="portfolio-grid">
+            <a href="#" class="portfolio-card" data-category="seo" data-aos="fade-up">
+                <img src="assets/images/project1.jpg" alt="Ảnh minh họa Dự án Bài SEO">
+                <div class="card-info">
+                    <h3>Tối ưu hóa On-page cho E-commerce</h3>
+                    <span class="tag">SEO</span>
+                    <span class="tag">Content</span>
+                </div>
+            </a>
+
+            <a href="#" class="portfolio-card" data-category="design" data-aos="fade-up" data-aos-delay="200">
+                <img src="assets/images/project2.jpg" alt="Ảnh minh họa Dự án Thiết kế Canva">
+                <div class="card-info">
+                    <h3>Social Media Campaign: Xanh tươi</h3>
+                    <span class="tag">Thiết kế</span>
+                    <span class="tag">Canva</span>
+                </div>
+            </a>
+            
+            <a href="#" class="portfolio-card" data-category="marketing" data-aos="fade-up" data-aos-delay="400">
+                <img src="assets/images/project3.jpg" alt="Ảnh minh họa Dự án Bài Marketing">
+                <div class="card-info">
+                    <h3>Chiến lược Tiếp thị Nội dung Quý 1</h3>
+                    <span class="tag">Marketing</span>
+                    <span class="tag">Strategy</span>
+                </div>
+            </a>
+
+            </section>
+        
+    </main>
+
+    <footer data-aos="fade-up" data-aos-delay="200" data-aos-offset="0" class="footer">
+    <p>&copy; 2025 Lâm Phúc Personal Website.</p>
+</footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        // 3. KHỞI TẠO AOS
+        AOS.init({
+            once: true,
+            duration: 800
+        });
+
+        // CODE LOGIC CHO CHUYỂN ĐỔI NAV VÀ FILTER (GIỮ NGUYÊN)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle Nav
+            const navToggle = document.querySelector('.nav-toggle');
+            const navContainer = document.querySelector('.main-nav'); 
+
+            if (navToggle && navContainer) {
+                navToggle.onclick = function() {
+                    navContainer.classList.toggle('is-open'); 
+                    this.innerHTML = navContainer.classList.contains('is-open') ? '&times;' : '&#9776;';
+                };
+            }
+            
+            // Logic Filter Portfolio (Cần thêm logic JS nếu bạn muốn filter hoạt động)
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filterValue = button.getAttribute('data-filter');
+
+                    // Cập nhật active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    // Hiển thị/Ẩn các card
+                    portfolioCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (filterValue === 'all' || cardCategory === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+        // Thêm đoạn code này vào bên trong thẻ <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ... code hiện tại của bạn (AOS.init và Nav Toggle) ...
+
+    // ==========================================================
+    // KHỐI CODE CHẶN THAO TÁC (CHỈ NÊN DÙNG CHO MỤC ĐÍCH HỌC TẬP)
+    // ==========================================================
+    
+    // 1. Chặn chuột phải (Context Menu)
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        // Tùy chọn: Gửi thông báo cho người dùng
+        // alert("Thao tác chuột phải đã bị vô hiệu hóa."); 
+    });
+
+    // 2. Chặn các phím tắt mở Dev Tools (F12, Ctrl+Shift+I/J/C)
+    document.addEventListener('keydown', function(e) {
+        // Kiểm tra phím F12
+        if (e.key === 'F12') {
+            e.preventDefault();
+            // console.log("F12 bị chặn."); 
+        }
+
+        // Kiểm tra phím Ctrl/Cmd + Shift + I/J/C (Dev Tools)
+        if (e.ctrlKey || e.metaKey) { // e.metaKey là Cmd trên Mac
+            if (e.shiftKey) {
+                if (e.key === 'I' || e.key === 'J' || e.key === 'C') {
+                    e.preventDefault();
+                    // console.log("Phím tắt Dev Tools bị chặn.");
+                }
+            }
+        }
+    });
+    
+    // ==========================================================
+});
+    </script>
+
+</body>
+</html>

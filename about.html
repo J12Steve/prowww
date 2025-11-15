@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lâm Phúc | Giới thiệu bản thân và Kinh nghiệm</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+</head>
+<body>
+
+    <header class="header" data-aos="fade-down">
+        <div class="logo"><h4><a href="index.html">Phúc.</a></h4></div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Trang Chủ</a></li>
+                <li><a href="about.html"class="active">Về tôi</a></li>
+                <li><a href="skills.html">Kỹ Năng</a></li>
+                <li><a href="portfolio.html" >Profile</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+    </header>
+
+    <main class="main-content about-page">
+        <h1 class="page-title" data-aos="fade-up">Câu chuyện của tôi.</h1>
+        <p class="intro-text" data-aos="fade-up" data-aos-delay="200">
+            Tôi là Lâm Phúc, một người chuyển đổi từ nền tảng Kỹ thuật sang lĩnh vực Marketing số. Tôi tin rằng sự kết hợp giữa phân tích dữ liệu, tư duy logic (từ Tin học) và kỹ năng kể chuyện, tối ưu hóa (từ Content/SEO) là chìa khóa tạo nên các chiến lược số hiệu quả.
+        </p>
+
+        <section class="info-grid">
+            <div class="info-item" data-aos="fade-down" data-aos-delay="200">
+                <h3>Vị trí mong muốn</h3>
+                <p>Content & SEO Specialist</p>
+            </div>
+            <div class="info-item" data-aos="fade-down" data-aos-delay="400">
+                <h3>Địa chỉ</h3>
+                <p>TP. Hồ Chí Minh</p>
+            </div>
+            <div class="info-item" data-aos="fade-down" data-aos-delay="600">
+                <h3>Email liên hệ</h3>
+                <p><a href="mailto:email@example.com">email@example.com</a></p>
+            </div>
+        </section>
+
+        <hr class="divider" data-aos="fade-up">
+        <section class="history-section">
+            <h2 class="section-heading" data-aos="fade-up">Học vấn</h2>
+            
+            <div class="timeline">
+                
+                <article class="timeline-item education" data-aos="fade-up" data-aos-delay="400">
+                    <div class="timeline-date">2022 – 2025</div>
+                    <div class="timeline-content">
+                        <h2>Trường Cao Đẳng Cần Thơ</h2>
+                        <H3><li>Tốt nghiệp chuyên ngành Tin học ứng dụng</li></H3>
+                        
+                        <p>Đã học các môn chuyên sâu về cấu trúc dữ liệu, lập trình cơ bản (Java), và hệ thống quản lý cơ sở dữ liệu.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <section class="history-section">
+            <h2 class="section-heading" data-aos="fade-up">Kinh nghiệm</h2>
+            
+            <div class="timeline">
+
+                <article class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="timeline-date">05/2025 - 10/2025</div>
+                    <div class="timeline-content">
+                        <h3>HiFriendz</h3>
+                        <h4>Social Media Assistant</h4>
+                        <ul>
+                            <li>Lên ý tưởng và thiết kế nội dung cho 3 kênh Social Media chính (Facebook, Tiktok, Thread).</li>
+                            <li>Viết bài content giới thiệu phòng trọ/căn hộ theo thông tin có sẵn.</li>
+                            <li>Tối ưu nội dung và hình ảnh để bài đăng thu hút hơn.</li>
+                            <li>Theo dõi tương tác bài đăng và điều chỉnh nội dung cho phù hợp.</li>
+                            <li>Trả lời tin nhắn cơ bản và chuyển thông tin khách cho người phụ trách.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <hr class="divider" data-aos="fade-up">
+
+        <section class="goals-section">
+            <h2 class="section-heading" data-aos="fade-up">Mục tiêu & Định hướng</h2>
+            <p data-aos="fade-up" data-aos-delay="200">
+                Mục tiêu của tôi là trở thành một Content Strategist với khả năng Technical SEO vững chắc. Tôi hướng tới các dự án yêu cầu sự cân bằng giữa sáng tạo nội dung và tối ưu hóa hiệu suất dựa trên dữ liệu.
+            </p>
+            <a href="contact.html" class="btn btn-primary large-btn" data-aos="fade-up" data-aos-delay="400">Bắt đầu trò chuyện với tôi</a>
+        </section>
+    </main>
+
+    <footer data-aos="fade-up" data-aos-delay="200" data-aos-offset="0" class="footer">
+    <p>&copy; 2025 Lâm Phúc Personal Website.</p>
+</footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        // 3. KHỞI TẠO AOS
+        AOS.init({
+            once: true,
+            duration: 800
+        });
+
+        // CODE TOGGLE NAV
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.querySelector('.nav-toggle');
+            const navContainer = document.querySelector('.main-nav'); 
+
+            if (navToggle && navContainer) {
+                navToggle.onclick = function() {
+                    navContainer.classList.toggle('is-open'); 
+                    this.innerHTML = navContainer.classList.contains('is-open') ? '&times;' : '&#9776;';
+                };
+            }
+        });
+        // Thêm đoạn code này vào bên trong thẻ <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ... code hiện tại của bạn (AOS.init và Nav Toggle) ...
+
+    // ==========================================================
+    // KHỐI CODE CHẶN THAO TÁC (CHỈ NÊN DÙNG CHO MỤC ĐÍCH HỌC TẬP)
+    // ==========================================================
+    
+    // 1. Chặn chuột phải (Context Menu)
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        // Tùy chọn: Gửi thông báo cho người dùng
+        // alert("Thao tác chuột phải đã bị vô hiệu hóa."); 
+    });
+
+    // 2. Chặn các phím tắt mở Dev Tools (F12, Ctrl+Shift+I/J/C)
+    document.addEventListener('keydown', function(e) {
+        // Kiểm tra phím F12
+        if (e.key === 'F12') {
+            e.preventDefault();
+            // console.log("F12 bị chặn."); 
+        }
+
+        // Kiểm tra phím Ctrl/Cmd + Shift + I/J/C (Dev Tools)
+        if (e.ctrlKey || e.metaKey) { // e.metaKey là Cmd trên Mac
+            if (e.shiftKey) {
+                if (e.key === 'I' || e.key === 'J' || e.key === 'C') {
+                    e.preventDefault();
+                    // console.log("Phím tắt Dev Tools bị chặn.");
+                }
+            }
+        }
+    });
+    
+    // ==========================================================
+});
+    </script>
+
+</body>
+</html>

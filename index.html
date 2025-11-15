@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lâm Phúc | Trang Chủ – Portfolio Minimalist 2025</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+</head>
+<body>
+
+    <header class="header" data-aos="fade-down">
+        <div class="logo"><h4 href="index.html">Phúc.</h4></div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html" class="active">Trang Chủ</a></li>
+                <li><a href="about.html">Về tôi</a></li>
+                <li><a href="skills.html">Kỹ Năng</a></li>
+                <li><a href="portfolio.html">Profile</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+    </header>
+
+    <main class="main-content home-page">
+        <section class="hero-section">
+            <div class="hero-text">
+                <h1 data-aos="fade-up">Chào, Tôi là <br>Lâm Trần Hoàng Phúc.</h1>
+                <p class="tagline" data-aos="fade-up" data-aos-delay="200">
+                    Tối ưu trải nghiệm người dùng bằng Content, SEO và một chút Code.
+                </p>
+                <div class="cta-group"  data-aos-delay="400">
+                    <a href="portfolio.html" data-aos="fade-right" class="btn btn-primary large-btn">Xem Portfolio</a>
+                    <a href="about.html" data-aos="fade-left" class="btn btn-secondary large-btn">Tìm hiểu thêm</a>
+                </div>
+            </div>
+            
+            <div class="hero-image" data-aos="fade-left" data-aos-delay="400">
+                <img src="assets/images/phuc 3x4.jpg" alt="Ảnh đại diện Lâm Phúc - Tối giản">
+            </div>
+        </section>
+        
+        
+
+    </main>
+
+    <footer data-aos="fade-up" data-aos-delay="200" data-aos-offset="0" class="footer">
+    <p>&copy; 2025 Lâm Phúc Personal Website.</p>
+</footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        // BƯỚC 3: KHỞI TẠO AOS
+        AOS.init({
+            once: true,
+            duration: 800
+        });
+
+        // CODE TOGGLE NAV DÙNG CỦA BẠN
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.querySelector('.nav-toggle');
+            const navContainer = document.querySelector('.main-nav'); 
+
+            if (navToggle && navContainer) {
+                navToggle.onclick = function() {
+                    navContainer.classList.toggle('is-open'); 
+                    this.innerHTML = navContainer.classList.contains('is-open') ? '&times;' : '&#9776;';
+                };
+            }
+        });
+        // Thêm đoạn code này vào bên trong thẻ <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ... code hiện tại của bạn (AOS.init và Nav Toggle) ...
+
+    // ==========================================================
+    // KHỐI CODE CHẶN THAO TÁC (CHỈ NÊN DÙNG CHO MỤC ĐÍCH HỌC TẬP)
+    // ==========================================================
+    
+    // 1. Chặn chuột phải (Context Menu)
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        // Tùy chọn: Gửi thông báo cho người dùng
+        // alert("Thao tác chuột phải đã bị vô hiệu hóa."); 
+    });
+
+    // 2. Chặn các phím tắt mở Dev Tools (F12, Ctrl+Shift+I/J/C)
+    document.addEventListener('keydown', function(e) {
+        // Kiểm tra phím F12
+        if (e.key === 'F12') {
+            e.preventDefault();
+            // console.log("F12 bị chặn."); 
+        }
+
+        // Kiểm tra phím Ctrl/Cmd + Shift + I/J/C (Dev Tools)
+        if (e.ctrlKey || e.metaKey) { // e.metaKey là Cmd trên Mac
+            if (e.shiftKey) {
+                if (e.key === 'I' || e.key === 'J' || e.key === 'C') {
+                    e.preventDefault();
+                    // console.log("Phím tắt Dev Tools bị chặn.");
+                }
+            }
+        }
+    });
+    
+    // ==========================================================
+});
+    </script>
+
+</body>
+</html>
